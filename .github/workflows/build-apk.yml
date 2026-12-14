@@ -1,0 +1,38 @@
+name: Build Installable APK
+
+on:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Compile Signed APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Publish Direct APK Download
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk "my-web-app.apk"
+          gh release create "apk-build-${{ github.run_number }}" "my-web-app.apk" \
+            --title "My Web App v1.0.0 (#${{ github.run_number }})" \
+            --notes "Installable Android APK built with HTML to APK Studio."
