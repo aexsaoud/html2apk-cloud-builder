@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.htmlapp.mywebapp.com'
+    namespace 'com.xtools.aex'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.htmlapp.mywebapp.com"
+        applicationId "com.xtools.aex"
         minSdk 24
         targetSdk 34
         versionCode 1

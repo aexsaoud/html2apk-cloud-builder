@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="colorPrimary">#e24e26</color>
+    <color name="splashBg">#fdf9f6</color>
 </resources>

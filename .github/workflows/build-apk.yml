@@ -32,7 +32,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk "my-web-app.apk"
-          gh release create "apk-build-${{ github.run_number }}" "my-web-app.apk" \
-            --title "My Web App v1.0.0 (#${{ github.run_number }})" \
+          cp app/build/outputs/apk/debug/app-debug.apk "tools.apk"
+          gh release create "apk-build-${{ github.run_number }}" "tools.apk" \
+            --title "Tools v1.0.0 (#${{ github.run_number }})" \
             --notes "Installable Android APK built with HTML to APK Studio."

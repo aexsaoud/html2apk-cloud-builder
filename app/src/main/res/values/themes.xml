@@ -3,6 +3,6 @@
     <style name="Theme.App" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="android:statusBarColor">@color/colorPrimary</item>
-        <item name="android:windowBackground">#fdf9f6</item>
+        <item name="android:windowBackground">@color/splashBg</item>
     </style>
 </resources>
